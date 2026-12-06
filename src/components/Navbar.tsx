@@ -57,6 +57,7 @@ const navTabs: NavTab[] = [
 ];
 
 export function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [hoveredHref, setHoveredHref] = useState<NavHref | null>(null);
   const [activeHref, setActiveHref] = useState<NavHref>('#experience');
 
@@ -64,14 +65,19 @@ export function Navbar() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setHoveredHref(null);
+        if (mobileOpen) {
+          setMobileOpen(false);
+          document.getElementById('mobile-nav-toggle')?.focus();
+        }
 
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [mobileOpen]);
 
   const scrollToSection = (href: NavHref) => {
+    setMobileOpen(false);
     setHoveredHref(null);
     setActiveHref(href);
     const el = document.querySelector(href);
@@ -83,7 +89,7 @@ export function Navbar() {
   const hoveredTab = navTabs.find((t) => t.href === hoveredHref) ?? null;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-bone/10 bg-clay/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 bg-clay/90 backdrop-blur-md">
       <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-3 px-3 py-2 sm:px-6">
         <a
           href="#top"
@@ -91,6 +97,7 @@ export function Navbar() {
           onClick={(e) => {
             e.preventDefault();
             setHoveredHref(null);
+            setMobileOpen(false);
             window.scrollTo({top: 0, behavior: 'smooth'});
           }}
           className="flex items-center shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid"
@@ -103,11 +110,23 @@ export function Navbar() {
           />
         </a>
 
+        <button
+          id="mobile-nav-toggle"
+          type="button"
+          aria-expanded={mobileOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMobileOpen((open) => !open)}
+          className="min-h-11 rounded-lg px-3 text-sm font-semibold text-bone hover:text-acid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid md:hidden"
+        >
+          {mobileOpen ? 'Close menu' : 'Menu'}
+        </button>
+
         <div
-          className="relative ml-auto flex items-center"
+          id="primary-navigation"
+          className={`relative w-full md:ml-auto md:block md:w-auto ${mobileOpen ? 'block' : 'hidden'}`}
           onMouseLeave={() => setHoveredHref(null)}
         >
-          <nav className="flex flex-wrap items-center justify-end gap-x-1 sm:gap-x-3" aria-label="Primary Navigation">
+          <nav className="grid gap-1 py-2 md:flex md:justify-end md:gap-3 md:py-0" aria-label="Primary Navigation">
             {navTabs.map((tab) => {
               const isHovered = hoveredHref === tab.href;
               const isActive = activeHref === tab.href;
@@ -122,7 +141,7 @@ export function Navbar() {
                     e.preventDefault();
                     scrollToSection(tab.href);
                   }}
-                  className={`relative rounded-lg px-1.5 py-2 text-xs font-medium sm:px-3.5 sm:text-sm transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid ${
+                  className={`relative flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid md:min-h-0 md:shrink-0 md:whitespace-nowrap md:px-3.5 md:py-2 ${
                     isHovered || isActive ? 'text-bone' : 'text-bone/75 hover:text-bone'
                   }`}
                 >
@@ -137,7 +156,7 @@ export function Navbar() {
                     <motion.span
                       layoutId="nav-hover-underline"
                       transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
-                      className="absolute inset-x-1.5 bottom-1 sm:inset-x-3.5 h-[2px] rounded-full bg-acid"
+                      className="absolute bottom-1 left-3 h-[2px] w-5 rounded-full bg-acid md:inset-x-3.5 md:w-auto"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
