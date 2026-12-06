@@ -1,6 +1,15 @@
 @import "tailwindcss";
 
 @theme {
+  --color-clay: #963e32;
+  --color-clay-deep: #55251e;
+  --color-clay-panel: #692c23;
+  --color-clay-raised: #7e362b;
+  --color-bone: #f4eddc;
+  --color-acid: #d4ff32;
+  --color-acid-hover: #b7e721;
+  --color-acid-soft: #e6ff92;
+  --color-ink: #301710;
   --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -8,8 +17,8 @@
 
 @layer base {
   html {
-    background-color: #0A0807;
-    color: #FFFFFF;
+    background-color: var(--color-clay);
+    color: var(--color-bone);
     font-family: var(--font-sans);
     letter-spacing: 0.005em;
   }

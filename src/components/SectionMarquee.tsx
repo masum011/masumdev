@@ -189,21 +189,21 @@ export function SectionMarquee() {
   return (
     <section
       aria-label="Technical Skills"
-      className="relative border-t border-white/10 bg-[#0A0807] py-14"
+      className="relative border-t border-bone/10 bg-clay py-14"
     >
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex items-center justify-center">
-          <span className="h-px w-20 bg-gradient-to-r from-transparent to-[#EA580C]/70 sm:w-28" />
-          <h2 className="rounded-lg border border-[#EA580C]/35 bg-[#1B1410] px-6 py-2 font-display text-lg font-semibold tracking-tight text-white">
+          <span className="h-px w-20 bg-gradient-to-r from-transparent to-acid-hover/70 sm:w-28" />
+          <h2 className="rounded-lg border border-acid-hover/35 bg-clay-raised px-6 py-2 font-display text-lg font-semibold tracking-tight text-bone">
             Skills
           </h2>
-          <span className="h-px w-20 bg-gradient-to-l from-transparent to-[#EA580C]/70 sm:w-28" />
+          <span className="h-px w-20 bg-gradient-to-l from-transparent to-acid-hover/70 sm:w-28" />
         </div>
       </div>
 
       <div className="group relative mt-10 overflow-hidden">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#0A0807] to-transparent sm:w-28" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#0A0807] to-transparent sm:w-28" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-clay to-transparent sm:w-28" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-clay to-transparent sm:w-28" />
 
         <div className="flex w-max animate-marquee items-center gap-5 px-4 group-hover:[animation-play-state:paused]">
           {[...skillCards, ...skillCards].map((skill, index) => (
@@ -211,11 +211,11 @@ export function SectionMarquee() {
               key={`${skill.name}-${index}`}
               whileHover={{y: -4}}
               transition={{duration: 0.16, ease: [0.16, 1, 0.3, 1]}}
-              className="relative flex h-32 w-36 shrink-0 flex-col items-center justify-center gap-3 overflow-hidden rounded-xl border border-white/10 bg-[#14100E] px-4 transition-colors duration-150 hover:border-[#EA580C]"
+              className="relative flex h-32 w-36 shrink-0 flex-col items-center justify-center gap-3 overflow-hidden rounded-xl border border-bone/10 bg-clay-panel px-4 transition-colors duration-150 hover:border-acid-hover"
             >
-              <div className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#FF7A2F]/60 to-transparent" />
+              <div className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-acid/60 to-transparent" />
               <div className="flex h-10 w-10 items-center justify-center">{skill.icon}</div>
-              <span className="text-center text-sm font-medium text-white whitespace-nowrap">
+              <span className="text-center text-sm font-medium text-bone whitespace-nowrap">
                 {skill.name}
               </span>
             </motion.div>

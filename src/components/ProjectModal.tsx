@@ -43,14 +43,14 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
             exit={{opacity: 0, scale: 0.97, y: 12}}
             transition={{duration: 0.22, ease: [0.16, 1, 0.3, 1]}}
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-[#EA580C]/40 bg-[#120E0C] p-6 sm:p-8"
+            className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-acid-hover/40 bg-clay-deep p-6 sm:p-8"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-medium text-white/65">
+                <p className="text-xs font-medium text-bone/65">
                   {project.category} · {project.year} · {project.role}
                 </p>
-                <h3 id="project-modal-title" className="mt-1.5 text-2xl font-bold text-white sm:text-3xl">
+                <h3 id="project-modal-title" className="mt-1.5 text-2xl font-bold text-bone sm:text-3xl">
                   {project.title}
                 </h3>
               </div>
@@ -58,14 +58,14 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-[#1B1512] text-white transition-colors hover:border-[#FF7A2F] hover:text-[#FF7A2F] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A2F]"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-bone/15 bg-clay-raised text-bone transition-colors hover:border-acid hover:text-acid cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid"
                 aria-label="Close project details"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="mt-6 overflow-hidden rounded-xl border border-white/10">
+            <div className="mt-6 overflow-hidden rounded-xl border border-bone/10">
               <ResilientImage
                 src={project.image}
                 alt={project.title}
@@ -74,35 +74,35 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
               />
             </div>
 
-            <div className="mt-6 grid grid-cols-3 gap-4 rounded-xl border border-white/10 bg-[#181310] p-4">
+            <div className="mt-6 grid grid-cols-3 gap-4 rounded-xl border border-bone/10 bg-clay-panel p-4">
               <div>
-                <p className="text-xs text-white/60">Median Latency</p>
-                <p className="mt-1 font-mono text-lg font-bold text-[#FF7A2F] tabular-nums">
+                <p className="text-xs text-bone/60">Median Latency</p>
+                <p className="mt-1 font-mono text-lg font-bold text-acid tabular-nums">
                   {project.metrics.latency}
                 </p>
               </div>
-              <div className="border-l border-white/10 pl-4">
-                <p className="text-xs text-white/60">Throughput</p>
-                <p className="mt-1 font-mono text-lg font-bold text-white tabular-nums">
+              <div className="border-l border-bone/10 pl-4">
+                <p className="text-xs text-bone/60">Throughput</p>
+                <p className="mt-1 font-mono text-lg font-bold text-bone tabular-nums">
                   {project.metrics.throughput}
                 </p>
               </div>
-              <div className="border-l border-white/10 pl-4">
-                <p className="text-xs text-white/60">Reliability</p>
-                <p className="mt-1 font-mono text-lg font-bold text-white tabular-nums">
+              <div className="border-l border-bone/10 pl-4">
+                <p className="text-xs text-bone/60">Reliability</p>
+                <p className="mt-1 font-mono text-lg font-bold text-bone tabular-nums">
                   {project.metrics.uptime}
                 </p>
               </div>
             </div>
 
             <div className="mt-6 space-y-4">
-              <p className="text-base leading-relaxed text-white/85">{project.description}</p>
-              <p className="text-sm text-white/80">
-                <span className="font-semibold text-white">Architecture: </span>
+              <p className="text-base leading-relaxed text-bone/85">{project.description}</p>
+              <p className="text-sm text-bone/80">
+                <span className="font-semibold text-bone">Architecture: </span>
                 <HighlightText variant="underline">{project.architecture}</HighlightText>
               </p>
-              <p className="text-sm text-white/80">
-                <span className="font-semibold text-white">Measured Impact: </span>
+              <p className="text-sm text-bone/80">
+                <span className="font-semibold text-bone">Measured Impact: </span>
                 <HighlightText variant="accent">{project.impact}</HighlightText>
               </p>
             </div>
@@ -116,14 +116,14 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
               />
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
-              <p className="font-mono text-xs text-white/65">{project.stack.join(' · ')}</p>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-bone/10 pt-5">
+              <p className="font-mono text-xs text-bone/65">{project.stack.join(' · ')}</p>
               <div className="flex items-center gap-3">
                 <a
                   href={project.repoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/15 px-4 text-xs font-semibold text-white transition-colors hover:border-[#FF7A2F] hover:text-[#FF7A2F] whitespace-nowrap"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-bone/15 px-4 text-xs font-semibold text-bone transition-colors hover:border-acid hover:text-acid whitespace-nowrap"
                 >
                   <Github className="h-4 w-4" aria-hidden="true" />
                   Source Code
@@ -132,7 +132,7 @@ export function ProjectModal({project, onClose}: ProjectModalProps) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#C2410C] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#EA580C] whitespace-nowrap"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-acid px-4 text-xs font-semibold text-ink transition-colors hover:bg-acid-hover whitespace-nowrap"
                 >
                   Live Deployment
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />

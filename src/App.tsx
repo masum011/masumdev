@@ -11,20 +11,18 @@ import {Footer} from './components/Footer';
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#0A0807] text-white">
+      <div className="min-h-screen bg-clay text-bone">
         <Navbar />
         <main>
           <HeroSection />
           <SectionMarquee />
-          <ExperienceSection />
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="h-px w-full bg-white/10" />
+          <div className="bg-bone">
+            <ExperienceSection />
           </div>
           <ProjectsSection />
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="h-px w-full bg-white/10" />
+          <div className="bg-bone">
+            <TechStackSection />
           </div>
-          <TechStackSection />
           <ContactSection />
         </main>
         <Footer />

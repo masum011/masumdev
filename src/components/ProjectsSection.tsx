@@ -29,12 +29,12 @@ export function ProjectsSection() {
     <section id="projects" className="mx-auto max-w-6xl px-6 py-20">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          <p className="text-sm font-medium text-[#FF7A2F]">02. Selected Projects</p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]">
+          <p className="text-sm font-medium text-acid">02. Selected Projects</p>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-bone sm:text-4xl [text-wrap:balance]">
             Production systems built with{' '}
             <HighlightText variant="accent">modern primitives</HighlightText>
           </h2>
-          <p className="mt-3 text-base text-white/75">
+          <p className="mt-3 text-base text-bone/75">
             Filter by architecture layer or switch to{' '}
             <HighlightText variant="underline">Array Code</HighlightText> to inspect and copy the raw project object array.
           </p>
@@ -42,7 +42,7 @@ export function ProjectsSection() {
 
         <div className="flex flex-wrap items-center gap-3">
           <div
-            className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-white/10 bg-[#14100E] p-1"
+            className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-bone/10 bg-clay-panel p-1"
             role="group"
             aria-label="Filter projects by category"
           >
@@ -53,15 +53,15 @@ export function ProjectsSection() {
                   key={cat}
                   type="button"
                   onClick={() => setActiveCategory(cat)}
-                  className={`relative rounded-md px-3 py-1.5 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A2F] ${
-                    active ? 'text-white' : 'text-white/65 hover:text-white'
+                  className={`relative rounded-md px-3 py-1.5 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid ${
+                    active ? 'text-ink' : 'text-bone/65 hover:text-bone'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="proj-cat-pill"
                       transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
-                      className="absolute inset-0 rounded-md bg-[#C2410C]"
+                      className="absolute inset-0 rounded-md bg-acid"
                     />
                   )}
                   <span className="relative z-10">{cat}</span>
@@ -71,7 +71,7 @@ export function ProjectsSection() {
           </div>
 
           <div
-            className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-[#14100E] p-1"
+            className="inline-flex items-center gap-1 rounded-lg border border-bone/10 bg-clay-panel p-1"
             role="tablist"
             aria-label="Projects view mode"
           >
@@ -89,15 +89,15 @@ export function ProjectsSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setViewMode(mode.id)}
-                  className={`relative rounded-md px-3 py-1.5 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A2F] ${
-                    active ? 'text-white' : 'text-white/65 hover:text-white'
+                  className={`relative rounded-md px-3 py-1.5 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-acid ${
+                    active ? 'text-bone' : 'text-bone/65 hover:text-bone'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="proj-mode-pill"
                       transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
-                      className="absolute inset-0 rounded-md bg-[#2A1C15] ring-1 ring-[#EA580C]"
+                      className="absolute inset-0 rounded-md bg-clay-raised ring-1 ring-acid-hover"
                     />
                   )}
                   <span className="relative z-10">{mode.label}</span>
@@ -126,43 +126,43 @@ export function ProjectsSection() {
                 animate={{opacity: 1, y: 0}}
                 transition={{duration: 0.3, delay: index * 0.05, ease: [0.16, 1, 0.3, 1]}}
                 onClick={() => setSelectedProject(project)}
-                className="group cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-[#14100E] transition-colors duration-150 hover:border-[#EA580C]/70"
+                className="group cursor-pointer overflow-hidden rounded-2xl border border-bone/10 bg-clay-panel transition-colors duration-150 hover:border-acid-hover/70"
               >
-                <div className="relative aspect-[4/3] overflow-hidden border-b border-white/10 bg-[#0E0B09]">
+                <div className="relative aspect-[4/3] overflow-hidden border-b border-bone/10 bg-clay-deep">
                   <ResilientImage
                     src={project.image}
                     alt={project.title}
                     fallbackTitle={project.title}
                     className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14100E]/90 via-transparent to-transparent" />
-                  <div className="absolute right-4 bottom-4 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#C2410C] text-white transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-clay-panel/90 via-transparent to-transparent" />
+                  <div className="absolute right-4 bottom-4 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-acid text-ink transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </div>
                 </div>
 
                 <div className="p-6 sm:p-7">
-                  <div className="flex items-center justify-between gap-2 text-xs text-white/60">
+                  <div className="flex items-center justify-between gap-2 text-xs text-bone/60">
                     <span>
                       {project.category} · {project.role}
                     </span>
-                    <span className="font-mono text-[#FF7A2F] tabular-nums">{project.year}</span>
+                    <span className="font-mono text-acid tabular-nums">{project.year}</span>
                   </div>
 
-                  <h3 className="mt-2.5 text-xl font-bold text-white group-hover:text-[#FF7A2F] transition-colors duration-150 sm:text-2xl">
+                  <h3 className="mt-2.5 text-xl font-bold text-bone group-hover:text-acid transition-colors duration-150 sm:text-2xl">
                     {project.title}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-relaxed text-white/80">{project.description}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-bone/80">{project.description}</p>
 
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
-                    <span className="text-xs font-semibold text-[#FF7A2F]">{project.impact}</span>
-                    <span className="font-mono text-xs text-white/60 tabular-nums">
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-bone/10 pt-4">
+                    <span className="text-xs font-semibold text-acid">{project.impact}</span>
+                    <span className="font-mono text-xs text-bone/60 tabular-nums">
                       {project.metrics.latency} · {project.metrics.uptime}
                     </span>
                   </div>
 
-                  <p className="mt-3 font-mono text-xs text-white/55">
+                  <p className="mt-3 font-mono text-xs text-bone/55">
                     {project.stack.join(' · ')}
                   </p>
                 </div>

@@ -14,14 +14,14 @@ export function ResilientImage({src, alt, fallbackTitle, className = ''}: Resili
   if (hasError) {
     return (
       <div
-        className={`flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#1C1410] via-[#120E0B] to-[#2B1408] border border-white/10 p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-clay-raised via-clay-deep to-clay-raised border border-bone/10 p-6 text-center ${className}`}
         role="img"
         aria-label={alt}
       >
-        <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#C2410C]/25 text-[#FF7A2F]">
+        <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-acid/25 text-acid">
           <Code2 className="h-5 w-5" aria-hidden="true" />
         </div>
-        <span className="text-sm font-medium text-white/90">{fallbackTitle}</span>
+        <span className="text-sm font-medium text-bone/90">{fallbackTitle}</span>
       </div>
     );
   }
